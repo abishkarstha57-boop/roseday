@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #ffd1e6, #ffb6d6, #ff99c9);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  text-align: center;
+  overflow: hidden;
+  color: #990033;
+  position: relative;
+  height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 50px 20px;
+  opacity: 0;
+  transform: scale(0.95);
+  visibility: hidden;
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+.section.active {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  z-index: 1;
+}
+
+img {
+  width: 260px;
+  margin: 15px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  margin: 12px;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.08); }
+
+/* Excited button click animation */
+@keyframes buttonExcite {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+button.clicked {
+  animation: buttonExcite 0.3s ease;
+}
+
+#countdown { font-size: 70px; color: #ff0033; }
+#gift { font-size: 90px; cursor: pointer; animation: bounce 1s infinite; }
+
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* Rose petals */
+.petal {
+  position: absolute;
+  background: radial-gradient(ellipse at center, #ff4d6d 0%, #ff99c9 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: fall 7s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(50vh) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Pop sound -->
+<audio id="popSound" src="pop.mp3"></audio>
+
+<!-- Background music (video file) -->
+<video id="musicVideo" src="music.mp4" style="display:none;" loop></video>
+
+<!-- SECTION 1 -->
+<div class="section active" id="s1">
+  <h1>If you want roses… 🌹</h1>
+  <p>Click below and let me show you something made with love.</p>
+  <button onclick="go(2, this)">Click me 🌹</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <h2>Why do you love red roses?</h2>
+  <img src="https://www.shahrekado.com/en/blog/wp-content/uploads/2022/01/rose-1.jpeg">
+  <br>
+  <button onclick="go(3, this)">❤️ Because they speak romance without words</button>
+  <button onclick="go(3, this)">💞 Because they feel like our love — deep and forever</button>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <h2>That answer made me smile 😊</h2>
+  <p>Do you want to know something beautiful about roses?</p>
+  <button onclick="go(4, this)">Yes 💖</button>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <h2>🌹 A Beautiful Rose Fact 🌹</h2>
+  <p>
+    Roses have over <b>300 species</b> and thousands of varieties.  
+    Each color carries its own meaning — love, joy, admiration, purity.  
+    Different colors, different meanings… and somehow, every one of them reminds me of you ❤️
+  </p>
+  <img src="https://images.stockcake.com/public/5/c/9/5c9f596a-a4e4-47b1-a477-c41a0dda7be8_large/bouquet-of-roses-stockcake.jpg">
+  <img src="https://images.stockcake.com/public/5/f/a/5fa006f8-ee63-4503-aa0c-3bb411d4acbf_large/sunset-rose-garden-stockcake.jpg">
+  <img src="https://images.stockcake.com/public/f/1/8/f18d23cf-e4bd-4029-a4bb-2d61d6458f24_large/elegant-floral-arrangement-stockcake.jpg">
+  <img src="https://images.stockcake.com/public/d/1/2/d128dbf2-f066-49b2-8245-0339c2981164_large/colorful-rose-basket-stockcake.jpg">
+  <br>
+  <button onclick="startCountdown(this)">Do you want a special surprise? 🎁</button>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <h2>Get ready… 😍</h2>
+  <div id="countdown">10</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div id="gift" onclick="final(this)">🎁</div>
+  <p>Open your surprise</p>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="s7">
+  <h1>🌹 Happy Rose Day, My Love 🌹</h1>
+  <img src="https://images.stockcake.com/public/e/1/4/e145fbdb-b555-4483-b5ec-9cbc56df5ae8_large/romantic-rose-arrangement-stockcake.jpg">
+  <p>
+    Even when distance keeps us apart, my love reaches you in every color,  
+    in every rose, and in every heartbeat that whispers your name ❤️.  
+    I hope your day is as beautiful and special as you are,  
+    filled with happiness, laughter, and sweet memories.  
+    Remember, every rose reminds me of you today and always. 🌹💖  
+    May every moment of your life bloom with love and joy,  
+    and may our hearts always stay connected no matter the distance.  
+    I love you, baby ❤️
+  </p>
+</div>
+
+<script>
+// Play pop sound + animate button
+function playPop(button) {
+    const pop = document.getElementById('popSound');
+    pop.currentTime = 0;
+    pop.play();
+    if(button){
+        button.classList.add('clicked');
+        setTimeout(()=>{ button.classList.remove('clicked'); }, 300);
+    }
+}
+
+// Section navigation
+function go(n, button) {
+    playPop(button);
+    document.querySelector('.section.active').classList.remove('active');
+    setTimeout(()=>{ document.getElementById('s' + n).classList.add('active'); }, 50);
+}
+
+// Countdown
+function startCountdown(button) {
+    playPop(button);
+    go(5);
+    let c = 10;
+    let timer = setInterval(()=>{
+        c--;
+        document.getElementById("countdown").innerText = c;
+        if(c===0){ clearInterval(timer); go(6); }
+    },1000);
+}
+
+// Floating petals
+function createPetals(count=30){
+    for(let i=0;i<count;i++){
+        const petal = document.createElement('div');
+        petal.className='petal';
+        petal.style.left=Math.random()*100+'vw';
+        petal.style.top='-20px';
+        petal.style.animationDuration=(5+Math.random()*5)+'s';
+        petal.style.opacity=0.6+Math.random()*0.4;
+        petal.style.width=15+Math.random()*20+'px';
+        petal.style.height=10+Math.random()*15+'px';
+        petal.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(petal);
+        petal.addEventListener('animationend',()=>{ petal.remove(); });
+    }
+}
+
+// Gift click: play music + explode petals
+function final(button){
+    playPop(button);
+    go(7);
+    const music = document.getElementById("musicVideo");
+    music.currentTime = 0;
+    music.play();
+    createPetals(100); // petal explosion
+}
+
+// Start normal petals after first click
+document.body.addEventListener('click', ()=>{ createPetals(); }, {once:true});
+</script>
+
+</body>
+</html>
